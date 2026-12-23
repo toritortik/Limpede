@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-build="site">
+<head>
+<meta charset="utf-8">
+<title>Limpede: free AI image enhancer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07050c">
+<meta name="description" content="Enlarge small pictures up to 4K, remove backgrounds, erase objects and convert files. Free, no account, and your pictures stay on your device.">
+<link rel="canonical" href="https://limpede-image-editor.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Limpede">
+<meta property="og:title" content="Turn small pictures into wallpapers">
+<meta property="og:description" content="Enlarge small pictures up to 4K, remove backgrounds, erase objects and convert files. Free, no account, and your pictures stay on your device.">
+<meta property="og:url" content="https://limpede-image-editor.netlify.app/">
+<meta property="og:image" content="https://limpede-image-editor.netlify.app/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 2c5 6 8 9.5 8 14a8 8 0 0 1-16 0c0-4.5 3-8 8-14z' fill='%23a45bff'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Limpede", "url": "https://limpede-image-editor.netlify.app/", "description": "Enlarge small pictures up to 4K, remove backgrounds, erase objects and convert files. Free, no account, and your pictures stay on your device.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9dcff"/><stop offset=".5" stop-color="#a45bff"/><stop offset="1" stop-color="#ff62d0"/></linearGradient>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M4 14v6h6M20 10V4h-6M4 20l7-7M20 4l-7 7"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><circle cx="8.5" cy="14.5" r="4.5"/><circle cx="15.5" cy="14.5" r="4.5"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 2v13a2 2 0 0 0 2 2h13M2 7h13a2 2 0 0 1 2 2v13"/></symbol>
+<symbol id="i-bg" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 21c.6-4 3.4-6 7-6s6.4 2 7 6M3 8V5a2 2 0 0 1 2-2h3M21 8V5a2 2 0 0 0-2-2h-3"/></symbol>
+<symbol id="i-erase" viewBox="0 0 24 24"><path d="M9 20h11M5.5 16.500l9-9a2 2 0 0 1 2.8 0l2.2 2.200a2 2 0 0 1 0 2.800L12 20H9z M10 12l5 5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L3.5 9.5 8 14M4 9.500h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 5l4.5 4.500L16 14M20 9.500H10a6 6 0 0 0 0 12h3"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M9 5H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4M15 5h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11L12 15.5 16.5 11M4 20h16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-rot" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.5-5.400M19 3v4.500h-4.5"/></symbol>
+<symbol id="i-fliph" viewBox="0 0 24 24"><path d="M12 3v18M9 7l-6 10h6zM15 7l6 10h-6z"/></symbol>
+<symbol id="i-flipv" viewBox="0 0 24 24"><path d="M3 12h18M7 9l10-6v6zM7 15l10 6v-6z"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5.5-4.500L13 16l3-3 5 4.5"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></symbol>
+<symbol id="i-zip" viewBox="0 0 24 24"><path d="M12 3v6M9 6.500L12 9.500l3-3M12 21v-6M9 17.500l3-3 3 3M4 12h16"/></symbol>
+<symbol id="i-pages" viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.2 6.800L21 12l-6.8 2.200L12 21l-2.2-6.800L3 12l6.8-2.200z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+<symbol id="i-wall" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 16l4-4 3 3 2-2 3 3"/></symbol>
+</defs></svg>
+
+<div id="home">
+<style>
+#home{position:relative;min-height:100dvh;display:flex;flex-direction:column;overflow:clip;isolation:isolate}
+#home::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(56% 74% at 80% 104%,#a22be0 0,#5a12a0 28%,#2a0a52 52%,transparent 78%);opacity:.85}
+.arc{position:absolute;z-index:-1;width:150vmax;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff2b;left:46%;top:-32%;pointer-events:none;-webkit-mask:linear-gradient(200deg,#000 25%,transparent 70%);mask:linear-gradient(200deg,#000 25%,transparent 70%)}
+.nav{position:relative;z-index:5;display:flex;align-items:center;gap:20px;padding-block:18px}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav>a,.nav nav>div>button{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 15px;border-radius:12px;border:0;background:none;color:#d5cce6;text-decoration:none;font-size:16px;cursor:pointer}.nav nav>a:hover,.nav nav>div>button:hover,.nav nav>div>button[aria-expanded=true]{color:#fff;background:#ffffff14}.nav nav .i{width:18px;height:18px}
+.nav nav>div{position:relative}.pop{position:absolute;right:0;top:52px;background:#17131f;border:1px solid var(--line);border-radius:18px;padding:8px;min-width:230px;box-shadow:0 24px 60px #000a}.pop.two{display:grid;grid-template-columns:1fr 1fr;width:520px}
+.pop a,.sheet a{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 12px;border-radius:11px;color:var(--ink);text-decoration:none}.pop a:hover,.sheet a:hover{background:#ffffff12}.pop a .i,.sheet a .i{color:var(--orchid)}
+.menu{display:none}
+.logo{font:500 22px/1 Geologica,sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}.logo svg{width:28px;height:28px}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:12px}
+.glass{justify-self:center;width:min(100%,72dvh,720px);aspect-ratio:1;background:url(img/inel.webp) center/contain no-repeat}
+.glass canvas{width:100%;height:100%;display:block;opacity:0}.glass canvas.on{opacity:1}.glass:has(canvas.on){background:none}
+h1{font:400 clamp(42px,5.7vw,80px)/1.02 Geologica,sans-serif;letter-spacing:-.038em;margin:0 0 20px;text-wrap:balance}
+.pitch p{font-size:18px;color:#d5cce6;max-width:42ch;margin:0 0 30px}.go{display:flex;flex-wrap:wrap;gap:12px}
+footer{display:flex;gap:8px 22px;align-items:center;padding-block:14px 18px;color:#b7adc9;font-size:14px}footer button{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 2px}footer button:hover{color:#fff}
+.sheet{width:min(420px,100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:0;border-width:0 0 0 1px;padding:14px 16px 28px;overflow:auto}.sheet[open]{display:block}.sheet h3{font:500 19px/1.3 Geologica,sans-serif;margin:18px 12px 4px}.sheet .ic{margin-left:auto}
+@media(max-width:900px){.nav nav{display:none}.menu{display:inline-flex;margin-left:auto}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);align-content:center;gap:0}.glass{order:-1;width:min(82vw,42dvh);margin:0 auto -14px}.pitch p{font-size:17px;margin-bottom:24px}#home::before{background:radial-gradient(110% 52% at 60% 32%,#7a1cb4 0,#430e7c 36%,transparent 76%)}.go .btn{flex:1 1 130px;padding:0 12px}footer{justify-content:space-between}}
+@media(max-width:760px) and (max-height:700px){h1{font-size:36px;margin-bottom:12px}.glass{width:34dvh}.pitch p{font-size:16px;margin-bottom:16px}}@media(max-height:480px) and (min-width:561px){h1{font-size:34px;margin-bottom:10px}.pitch p{font-size:16px;margin-bottom:16px}.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.glass{order:0;width:min(100%,62dvh);margin:0}.nav{padding-block:6px}footer{padding-block:0 4px}}
+</style>
+<i class="arc"></i>
+<header class="nav wrap">
+  <a class="logo" href="#" aria-label="Limpede, front page"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2c5 6 8 9.5 8 14a8 8 0 0 1-16 0c0-4.5 3-8 8-14z" fill="url(#lg)"/><path d="M9.5 15.5a3.6 3.6 0 0 0 3.2 4.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Limpede</a>
+  <nav id="nav" aria-label="Tools"></nav>
+  <button class="btn ghost menu" data-menu><svg class="i"><use href="#i-menu"/></svg>Tools</button>
+</header>
+<main class="hero wrap">
+  <div class="pitch">
+    <h1>Turn small pictures into wallpapers</h1>
+    <p>Limpede enlarges and cleans up images with AI, right on your device. Free, with no account and no watermark.</p>
+    <div class="go"><button class="btn white big" data-open>Choose an image</button><button class="btn ghost big" data-sample="flower">Try a sample</button></div>
+  </div>
+  <div class="glass"><canvas id="ring" aria-hidden="true"></canvas></div>
+</main>
+<style>
+#m{display:none}
+.tabbar{display:none}
+@media(max-width:760px){
+#home{min-height:0;overflow:visible}#home>.nav,#home>.hero,#home>.arc{display:none}#home::before{background:radial-gradient(120% 420px at 70% 0,#5a16a0 0,#26094a 46%,transparent 100%);inset:0 0 auto;height:520px}
+#m{display:grid;gap:26px;padding:12px 0 20px}#m .row1{display:flex;gap:10px;align-items:center;padding:0 16px;position:relative;z-index:6}#m .logo svg{width:32px;height:32px}
+.find{flex:1;display:flex;align-items:center;height:50px;border-radius:16px;background:#17121fe8;border:1px solid #ffffff24;padding-left:14px}.find:focus-within{border-color:var(--orchid)}.find>.i{color:var(--dim)}.find input{flex:1;height:100%;border:0;background:none;outline:0;padding:0 10px;font-size:16px;-webkit-appearance:none;appearance:none}.find input::placeholder{color:var(--dim)}.find input::-webkit-search-cancel-button{display:none}
+.found{position:absolute;left:16px;right:16px;top:58px;background:#17121f;border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 24px 60px #000c;max-height:60dvh;overflow:auto}.found p{margin:6px 12px;color:var(--dim);font-size:14px}.found a{display:flex;gap:12px;align-items:center;min-height:48px;padding:0 12px;border-radius:11px;text-decoration:none;color:var(--ink)}.found a:active{background:#ffffff14}.found a .i{color:var(--orchid)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:0 16px;scroll-padding:0 16px}.slides::-webkit-scrollbar,.rowx::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative;min-height:246px;border-radius:26px;overflow:hidden;background:linear-gradient(150deg,#1a0d31,#0b0615 58%,#4a1284);border:1px solid #ffffff1f;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.slide h2{font:400 29px/1.06 Geologica,sans-serif;letter-spacing:-.03em;margin:0 0 9px;width:58%;text-wrap:balance}.slide p{margin:0 0 16px;width:54%;color:#d5cce6;font-size:15px;line-height:1.4}.slide .btn{position:relative}
+.slide .pic{position:absolute;right:-34px;top:50%;translate:0 -50%;width:60%;aspect-ratio:1}.slide .pic canvas,.slide .pic img{width:100%;height:100%;display:block;object-fit:contain}.slide .ring{background:url(img/inel.webp) center/contain no-repeat}.slide .ring canvas{opacity:0}.slide .ring canvas.on{opacity:1}.slide .ring:has(canvas.on){background:none}.slide h2,.slide p{position:relative;z-index:1}
+.slide.cut .pic{right:-22px;width:56%}.slide.era .pic{right:0;top:0;bottom:0;translate:none;width:46%;height:100%;aspect-ratio:auto}.slide.era .pic img{object-fit:cover;object-position:60% 50%}.slide.era h2,.slide.era p{width:52%}
+.dotsx{display:flex;gap:7px;justify-content:center;margin-top:-14px}.dotsx button{width:26px;height:26px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}.dotsx button::after{content:"";width:7px;height:7px;border-radius:9px;background:#6d6183;transition:width .2s}.dotsx button[aria-current=true]::after{width:20px;background:#fff}
+#m section{min-width:0}.hd{display:flex;justify-content:space-between;align-items:center;padding:0 16px;margin-bottom:8px}.hd h2{font:500 20px/1.2 Geologica,sans-serif;margin:0;letter-spacing:-.01em}.hd a,.hd button{border:0;background:none;color:var(--orchid);font-size:15px;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:2px;cursor:pointer;padding:0}.hd .i{width:18px;height:18px;rotate:-90deg}
+.rowx{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:0 16px;scroll-padding:0 16px;scroll-snap-type:x proximity}.rowx>*{flex:none;scroll-snap-align:start}
+.cat{width:76px;text-align:center;font-size:13.5px;color:#e2d9f0;text-decoration:none}.cat span{display:grid;place-items:center;height:76px;border-radius:20px;background:#17121f;border:1px solid var(--line);margin-bottom:7px;color:var(--orchid)}.cat .i{width:28px;height:28px;stroke-width:1.5}.cat:active span{border-color:var(--orchid)}
+.sale{margin:0 16px;border-radius:24px;background:linear-gradient(115deg,#7a2ff0,#b23be0 60%,#ff62d0);padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}.sale h2{font:500 21px/1.12 Geologica,sans-serif;margin:0 0 6px;letter-spacing:-.02em}.sale p{margin:0;font-size:14.5px;line-height:1.35;color:#fff}.sale .px{display:flex;gap:6px;justify-content:center;margin-top:10px;font-variant-numeric:tabular-nums;text-align:center}.sale .px b{display:block;font:500 19px/1 Geologica,sans-serif}.sale .px small{font-size:13px}.sale .btn{padding:0 16px;width:100%}
+.card{width:152px;background:#17121f;border:1px solid var(--line);border-radius:20px;padding:8px 8px 11px;text-align:left;cursor:pointer;color:var(--ink);position:relative}.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;margin-bottom:9px}.card b{display:block;font-weight:600;font-size:15px;padding:0 4px}.card small{font-size:13px;color:var(--dim);padding:0 4px}.card i{position:absolute;right:9px;bottom:11px;width:38px;height:38px;border-radius:12px;background:var(--sun);color:#1b1400;display:grid;place-items:center}.card i .i{width:20px;height:20px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}.duo a{display:flex;gap:10px;align-items:center;min-height:62px;padding:10px 13px;border-radius:18px;background:#17121f;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.2}.duo .i{color:var(--orchid)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px;padding:16px 4px;border-block:1px solid var(--line);text-align:center;font-size:14px;color:#d5cce6;line-height:1.3}.trust>*+*{border-left:1px solid var(--line)}.trust b{display:block;color:#fff;font-weight:600;font-size:15px}
+#home>footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.tabbar{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;background:#1b1624f2;border:1px solid #ffffff26;border-radius:26px;padding:6px;box-shadow:0 14px 40px #000b}.tabbar a{width:88px;height:54px;border-radius:20px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--dim);text-decoration:none;font-size:13px}.tabbar a[aria-current]{color:var(--sun);background:#ffd23c17}
+body:has(#ed:not([hidden])):has(#app:not([hidden])) .tabbar{display:none}.cvm{padding-bottom:110px}
+}
+</style>
+<div id="m">
+  <div class="row1"><a class="logo" href="#" aria-label="Limpede"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2c5 6 8 9.5 8 14a8 8 0 0 1-16 0c0-4.5 3-8 8-14z" fill="url(#lg)"/><path d="M9.5 15.5a3.6 3.6 0 0 0 3.2 4.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></a><label class="find"><svg class="i"><use href="#i-find"/></svg><input id="find" type="search" placeholder="Search tools" autocomplete="off" aria-label="Search tools"><button class="ic" data-menu aria-label="All tools"><svg class="i"><use href="#i-sliders"/></svg></button></label><div class="found" id="found" hidden></div></div>
+  <div class="slides" id="slides">
+    <div class="slide"><div class="pic ring"><canvas id="ring2" aria-hidden="true"></canvas></div><h2>Turn small pictures into wallpapers</h2><p>Up to 8× larger, cleaned up by AI.</p><button class="btn white" data-open="enhance">Choose an image</button></div>
+    <div class="slide cut"><div class="pic"><img src="img/cutout.webp" alt="A red coffee cup cut out of its background"></div><h2>Cut out anything</h2><p>Then put a new background behind it.</p><button class="btn white" data-open="bg">Remove background</button></div>
+    <div class="slide era"><div class="pic"><img src="img/erase.webp" alt="A pagoda with a tree painted over, ready to be erased"></div><h2>Paint it, and it’s gone</h2><p>The AI fills in what was behind.</p><button class="btn white" data-open="erase">Erase something</button></div>
+  </div>
+  <div class="dotsx" id="dotsx"></div>
+  <section><div class="hd"><h2>Tools</h2><button data-menu>View all<svg class="i"><use href="#i-down"/></svg></button></div><div class="rowx" id="cats"></div></section>
+  <section class="sale"><div><h2>A wallpaper for this screen</h2><p>Cropped and sharpened to the exact pixel.</p></div><div><button class="btn sun" data-open="enhance" data-wall="mine">Make one</button><div class="px"><span><b id="sw"></b><small>wide</small></span><b>×</b><span><b id="sh"></b><small>tall</small></span></div></div></section>
+  <section><div class="hd"><h2>Try a sample</h2></div><div class="rowx" id="cards"></div></section>
+  <section><div class="hd"><h2>Convert files</h2><a href="#convert">View all<svg class="i"><use href="#i-down"/></svg></a></div><div class="duo" id="duo"></div></section>
+  <div class="trust"><div><b>Free</b>no daily limit</div><div><b>No account</b>no watermark</div><div><b>Private</b>stays on your device</div></div>
+</div>
+<footer class="wrap"><span>© 2026 Limpede</span><button id="b-credits">Privacy and credits</button><button id="install" hidden>Install app</button></footer>
+</div>
+
+<div id="app" hidden>
+  <header class="bar">
+    <a class="logo" href="#" aria-label="Back to the front page"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2c5 6 8 9.5 8 14a8 8 0 0 1-16 0c0-4.5 3-8 8-14z" fill="url(#lg)"/><path d="M9.5 15.5a3.6 3.6 0 0 0 3.2 4.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <div class="tabs"><a href="#enhance" id="tab-ed">Editor</a><a href="#convert" id="tab-cv">Convert</a></div>
+    <button class="btn menu" data-menu><svg class="i"><use href="#i-menu"/></svg>Tools</button>
+    <div class="info" id="info"></div>
+    <div class="acts" id="acts">
+      <button class="ic" id="b-undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
+      <button class="ic" id="b-redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
+      <button class="ic" id="b-cmp" title="Compare with the original" aria-label="Compare with the original" aria-pressed="false"><svg class="i"><use href="#i-split"/></svg></button>
+      <button class="ic" id="b-new" title="Open another image" aria-label="Open another image"><svg class="i"><use href="#i-img"/></svg></button>
+      <button class="btn sun" id="b-save"><svg class="i"><use href="#i-save"/></svg><span>Save</span></button>
+    </div>
+  </header>
+  <div id="ed">
+    <nav class="rail" id="rail" aria-label="Tools"></nav>
+    <main class="stage" id="stage">
+      <canvas id="view"></canvas>
+      <div id="crop" hidden><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i><i data-h="n"></i><i data-h="s"></i><i data-h="w"></i><i data-h="e"></i></div>
+      <div id="split" hidden role="slider" aria-label="Comparison line" tabindex="0" aria-valuemin="0" aria-valuemax="100"><b>Before</b><b>After</b></div>
+      <div id="brush" hidden></div>
+      <div id="empty">
+        <div class="drop"><h2 id="e-t"></h2><p id="e-d"></p><button class="btn sun big" id="e-b">Choose an image</button><p class="s"><span class="nodrop">You can also drop it here or paste it.</span> Or try a small sample:</p>
+        <div class="swap"><button data-sample="flower" aria-label="Flower"><img src="img/flower-mic.png" alt=""></button><button data-sample="cat" aria-label="Cat"><img src="img/cat-mic.png" alt=""></button><button data-sample="china" aria-label="Pagoda"><img src="img/china-mic.png" alt=""></button><button data-sample="coffee" aria-label="Coffee"><img src="img/coffee-mic.png" alt=""></button></div></div>
+      </div>
+      <div class="zoom" id="zoom"><button class="ic" id="z-out" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><button id="z-val" title="Fit to screen">100%</button><button class="ic" id="z-in" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button></div>
+      <div class="work" id="work" hidden role="status"><div><b id="w-t"></b><span id="w-l"></span></div><div class="pb"><i id="w-b"></i></div><button class="btn ghost" id="w-x">Stop</button></div>
+    </main>
+    <aside class="panel" id="panel" aria-label="Options"></aside>
+  </div>
+  <div id="cv" hidden></div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Main"><a href="#"><svg class="i"><use href="#i-home"/></svg>Home</a><a href="#enhance"><svg class="i"><use href="#i-star"/></svg>Editor</a><a href="#convert"><svg class="i"><use href="#i-swap"/></svg>Convert</a></nav>
+<dialog id="dlg"></dialog>
+<dialog id="menu" class="sheet" aria-label="Tools"></dialog>
+<dialog id="credits"><form method="dialog"><h2>Privacy and credits</h2>
+<p>Your pictures and files are processed on this device and are never uploaded. Limpede has no accounts, no ads and no tracking cookies.</p>
+<p>AI models: <a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a> enlarges, <a href="https://github.com/xuebinqin/DIS">IS-Net</a> finds the subject, <a href="https://github.com/Picsart-AI-Research/MI-GAN">MI-GAN</a> fills erased areas. They add plausible detail, so tiny faces and unreadable text can come out wrong.</p>
+<p>Libraries: <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a>, <a href="https://github.com/mozilla/pdf.js">pdf.js</a>, <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>, <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a>, <a href="https://github.com/Stuk/jszip">JSZip</a>.</p>
+<p>Sample photos: flower by <a href="https://www.flickr.com/photos/vultilion/6056698931/">vultilion</a> and pagoda by <a href="https://www.flickr.com/photos/danielbuechele/6061409035/">danielbuechele</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, resized). Cat and coffee from scikit-image (CC0).</p>
+<button class="btn">Close</button></form></dialog>
+<div id="over"><p>Drop it anywhere</p></div>
+<div id="toast" role="status"></div>
+<script src="js/local.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
